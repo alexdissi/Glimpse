@@ -225,7 +225,7 @@ function beautify() {
     const set = () => {
       art.style.setProperty(prop, fmt(Number(input.value)));
       const pct = ((Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min))) * 100;
-      input.style.background = `linear-gradient(90deg, #4f6bff ${pct}%, #3a3a3c ${pct}%)`;
+      input.style.background = `linear-gradient(90deg, #4f6bff ${pct}%, #dcdce0 ${pct}%)`;
     };
     input.addEventListener("input", set);
     set();
