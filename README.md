@@ -8,8 +8,8 @@
 
 Glimpse is a macOS menu-bar app that gives every screenshot a real name, reads the text in it, and lets you find it again in a second. Everything runs on your Mac.
 
-[![Latest release](https://img.shields.io/github/v/release/alexdissi/Glimpse?label=release&color=4f6bff)](https://github.com/alexdissi/Glimpse/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/alexdissi/Glimpse/total?color=4f6bff)](https://github.com/alexdissi/Glimpse/releases)
+[![Latest release](https://img.shields.io/github/v/release/alexdissi/Glimpse?label=release&color=4f6bff&cacheSeconds=3600)](https://github.com/alexdissi/Glimpse/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/alexdissi/Glimpse/total?color=4f6bff&cacheSeconds=3600)](https://github.com/alexdissi/Glimpse/releases)
 [![CI](https://github.com/alexdissi/Glimpse/actions/workflows/ci.yml/badge.svg)](https://github.com/alexdissi/Glimpse/actions/workflows/ci.yml)
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-0f1011?logo=apple&logoColor=white)
 ![Swift 6.2](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white)
