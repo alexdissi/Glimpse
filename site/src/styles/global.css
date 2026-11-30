@@ -11,7 +11,8 @@
   --line-strong: #d4d4d1;
   --ink: #121212;
   --ink-2: #5f5f5c;
-  --ink-3: #8a8a86;
+  --ink-3: #6b6b67;
+  --ink-3-large: #8a8a86;
   --night: #0c0c0c;
   --blue: #4f6bff;
   --serif: "Hedvig Letters Serif", "Iowan Old Style", Georgia, serif;
@@ -44,7 +45,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 img, svg { display: block; }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
-h1 span, h2 span { color: var(--ink-3); }
+h1 span, h2 span { color: var(--ink-3-large); }
 p { margin: 0; text-wrap: pretty; }
 kbd, code, .mono { font-family: var(--mono); }
 
