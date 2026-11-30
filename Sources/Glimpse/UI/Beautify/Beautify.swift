@@ -107,6 +107,19 @@ enum BeautifyRenderer {
         context.restoreGState()
     }
 
+    static func hasTransparentEdges(_ image: CGImage) -> Bool {
+        guard image.alphaInfo != .none, image.alphaInfo != .noneSkipFirst, image.alphaInfo != .noneSkipLast else { return false }
+        let side = 32
+        guard let context = CGContext(
+            data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ), let data = context.data else { return false }
+        context.draw(image, in: CGRect(x: 0, y: 0, width: side, height: side))
+        let pixels = data.bindMemory(to: UInt8.self, capacity: side * side * 4)
+        let corners = [(0, 0), (side - 1, 0), (0, side - 1), (side - 1, side - 1)]
+        return corners.contains { x, y in pixels[(y * side + x) * 4 + 3] < 128 }
+    }
+
     static func render(_ image: CGImage, style: BeautifyStyle) -> CGImage? {
         let width = CGFloat(image.width), height = CGFloat(image.height)
         let longest = max(width, height)
@@ -139,6 +152,21 @@ enum BeautifyRenderer {
         )
         let radius = max(style.corner * longest, style.frame == .none ? 0 : chrome * 0.45)
         let path = CGPath(roundedRect: contentRect, cornerWidth: radius, cornerHeight: radius, transform: nil)
+        let imageRect = CGRect(x: contentRect.minX, y: contentRect.minY, width: width, height: height)
+        if style.frame == .none, hasTransparentEdges(image) {
+            context.saveGState()
+            if style.shadow > 0 {
+                context.setShadow(
+                    offset: CGSize(width: 0, height: -longest * 0.012 * style.shadow),
+                    blur: longest * 0.045 * style.shadow,
+                    color: NSColor.black.withAlphaComponent(0.5 * style.shadow).cgColor
+                )
+            }
+            context.draw(image, in: imageRect)
+            context.restoreGState()
+            if let logo = style.logo { drawLogo(logo, in: context, canvas: canvas) }
+            return context.makeImage()
+        }
         if style.shadow > 0 {
             context.saveGState()
             context.setShadow(
@@ -167,7 +195,7 @@ enum BeautifyRenderer {
                 context.fillEllipse(in: CGRect(x: x, y: y, width: dot, height: dot))
             }
         }
-        context.draw(image, in: CGRect(x: contentRect.minX, y: contentRect.minY, width: width, height: height))
+        context.draw(image, in: imageRect)
         context.restoreGState()
         if style.frame != .none {
             context.addPath(path)
