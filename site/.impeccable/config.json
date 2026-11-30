@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.32, 1.25, 0.4, 1)",
+        "createdAt": "2026-11-30T14:23:44.953Z",
+        "reason": "assistant decision: the hero notch recreates the app's NotchController spring (response 0.42, damping 0.74), a literal demo of the product's motion"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "src/pages/index.astro"
+        ],
+        "createdAt": "2026-11-30T14:23:45.032Z",
+        "reason": "assistant decision: the .island notch demo grows its width/height like the real macOS notch; one small absolutely positioned element, no reflow of surrounding content"
+      }
+    ]
+  }
+}

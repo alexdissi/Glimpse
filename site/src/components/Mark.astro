@@ -1,0 +1,12 @@
+---
+interface Props { size?: number; upper?: string; lower?: string; lowerOpacity?: number; label?: string }
+const { size = 20, upper = "currentColor", lower, lowerOpacity = 0.38, label } = Astro.props;
+const id = `m${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg width={size} height={size} viewBox="0 0 100 100" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
+  <clipPath id={id}><rect x="16" y="16" width="68" height="68" rx="17" /></clipPath>
+  <g clip-path={`url(#${id})`}>
+    <path d="M0 0H95L0 95Z" fill={upper} />
+    <path d="M100 5V100H5Z" fill={lower ?? upper} opacity={lower ? 1 : lowerOpacity} />
+  </g>
+</svg>

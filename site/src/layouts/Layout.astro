@@ -1,0 +1,32 @@
+---
+import "../styles/global.css";
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/icon.png" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+  </head>
+  <body>
+    <Fragment set:html={`<!--
+THESIS: A calm, ledger-like page in Midday's language where the real Glimpse app does the talking: named files, search, notch. It refuses the dark neon SaaS hero, gradient blobs and floating feature cards.
+OWN-WORLD: White and warm greys (#ffffff, #f6f6f5, rules #e6e6e4), ink #121212, Hedvig Letters Serif headlines with a grey second clause, Geist text, Geist Mono for file names and keys, square black buttons, 1px ruled frames and tables, one grainy black-and-white panel. Colour only comes from the real app captures.
+STORY: Understand that Glimpse names and indexes every screenshot on the Mac, believe it from real captures and live demos, download the free DMG or open GitHub.
+FIRST VIEWPORT: Centered serif headline, one grey sentence, black Download and outlined GitHub buttons, meta line; directly under it a ruled grey frame holding the real Glimpse library window, cropped at the fold.
+FORM: User-pinned direction (Midday's UI via Mobbin), seed key: user-pinned, no roll.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->`} />
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,503 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Mark from "../components/Mark.astro";
+import AppIcon from "../components/AppIcon.astro";
+import Library from "../components/Library.astro";
+import Editor from "../components/Editor.astro";
+import Beautify from "../components/Beautify.astro";
+import MiniDoc from "../components/MiniDoc.astro";
+
+const repo = "https://github.com/alexdissi/Glimpse";
+const dmg = `${repo}/releases/latest/download/Glimpse.dmg`;
+const version = "1.0.0";
+
+const renames = [
+  { from: "Screenshot 2026-11-30 at 11.29.04.png", to: "safari-ferro-docs-ownership-borrowing-lifetimes.png", app: "Safari" },
+  { from: "Screenshot 2026-11-30 at 12.09.41.png", to: "slack-release-notes-pricing-build.png", app: "Slack" },
+  { from: "Screenshot 2026-11-30 at 13.29.17.png", to: "terminal-error-building.png", app: "Terminal" },
+  { from: "Screenshot 2026-11-30 at 14.09.52.png", to: "preview-invoice-details.png", app: "Preview" },
+  { from: "Screenshot 2026-11-30 at 14.49.30.png", to: "safari-lumen-pricing.png", app: "Safari" },
+];
+
+const shortcuts = [
+  { keys: "⇧⌘2", title: "Area", note: "Drag over anything" },
+  { keys: "⇧⌘1", title: "Screen", note: "The one under your pointer" },
+  { keys: "⌥⇧⌘2", title: "Window", note: "One click, corners and all" },
+  { keys: "⌥⇧⌘6", title: "Scrolling", note: "Stitched as you scroll" },
+  { keys: "⌥⇧⌘L", title: "Library", note: "Everything, searchable" },
+];
+
+const privacy = [
+  { title: "Reads the text", via: "Apple Vision" },
+  { title: "Names the file", via: "Apple Intelligence" },
+  { title: "Indexes it", via: "SQLite in your Library folder" },
+  { title: "Blurs private info", via: "Before anything is copied" },
+];
+
+const extras = [
+  { title: "Tidy Desktop", body: "Screenshots older than a day move into a dated folder." },
+  { title: "Self-timer", body: "Count down, open the menu you need, and let Glimpse take it." },
+  { title: "Clean up", body: "Find duplicates and forgotten shots, and clear them in one pass." },
+  { title: "Bug reports", body: "Turn a screenshot into a report with its text, app and window." },
+  { title: "Name old screenshots", body: "Point Glimpse at ⇧⌘4 shots too and they get real names." },
+  { title: "Six app icons", body: "Classic by default, five more in Settings." },
+];
+
+const faqs = [
+  { q: "Is Glimpse really free?", a: "Yes. The app is free and its source code is public on GitHub. There is no account, trial or paid tier." },
+  { q: "Are my screenshots uploaded anywhere?", a: "No. Text recognition runs with Apple Vision and naming runs with Apple Intelligence, both on your Mac. Glimpse makes no network calls and keeps its index in your Library folder." },
+  { q: "Do I need Apple Intelligence?", a: "No. Names come from the text on screen, the app and the window first. Apple Intelligence makes them sharper when it is on." },
+  { q: "Does it replace ⇧⌘4?", a: "Glimpse has its own capture on ⇧⌘2 and the shortcuts above. It can also name the screenshots you still take with the macOS shortcut." },
+  { q: "Why does macOS block the first launch?", a: "Glimpse is not notarized by Apple yet. Open System Settings, then Privacy & Security, and click Open Anyway. You do this once." },
+  { q: "Which Macs does it run on?", a: "Any Mac on macOS 26 or later. The notch capture appears on MacBooks with a notch; other screens keep the corner preview." },
+];
+---
+<Layout title="Glimpse · Screenshots with real names, for Mac" description="Glimpse names every screenshot from what's on screen, reads every word so you can search it, and keeps your Desktop clean. Free, open source, on-device.">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="Glimpse home"><Mark size={20} upper="#121212" />Glimpse</a>
+      <nav aria-label="Main">
+        <a href="#names">Names</a>
+        <a href="#search">Search</a>
+        <a href="#notch">Notch</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-link" href={repo}>GitHub</a>
+        <a class="btn btn-dark" href={dmg}>Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy reveal">
+          <h1>Every screenshot,<br /><span>named and found.</span></h1>
+          <p class="lede">Glimpse gives each screenshot a real name from what's on screen, reads every word so you can search it, and keeps your Desktop clean. On your Mac, nowhere else.</p>
+          <div class="ctas">
+            <a class="btn btn-dark" href={dmg}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+              Download for Mac
+            </a>
+            <a class="btn btn-line" href={repo}>View on GitHub</a>
+          </div>
+          <p class="meta">Free and open source · macOS 26 or later · <span class="mono">v{version}</span></p>
+        </div>
+        <div class="frame hero-frame reveal">
+          <Library label="The Glimpse library, rebuilt for this page. Click a screenshot or search it." />
+        </div>
+        <ul class="keys reveal" aria-label="Capture shortcuts">
+          {shortcuts.map((s) => (
+            <li><kbd>{s.keys}</kbd><b>{s.title}</b><span>{s.note}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="names">
+      <div class="wrap split">
+        <div class="head reveal">
+          <h2>A real name, <span>a second after you take it.</span></h2>
+          <p>Glimpse reads the text on screen, the app and the window, and names the file before you look away. Apple Intelligence sharpens it when it's on. Pick clean, dated, by app, or your own template.</p>
+        </div>
+        <div class="ledger reveal" id="renames">
+          <div class="ledger-row ledger-head"><span>Before</span><span>After</span><span>App</span></div>
+          {renames.map((r) => (
+            <div class="ledger-row" data-to={r.to}>
+              <span class="mono from">{r.from}</span>
+              <span class="mono to" aria-label={r.to}></span>
+              <span class="app">{r.app}</span>
+            </div>
+          ))}
+          <p class="ledger-note">Names Glimpse 1.0 gave to a demo library.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" id="search">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2>Every word, searchable. <span>Even inside pictures.</span></h2>
+          <p>Apple Vision reads each screenshot as it lands. Type a word you remember seeing, an app or a site. Try it here: “sharp”, “invoice”, “signups”.</p>
+        </div>
+        <div class="frame wide-frame reveal" data-autotype="pricing">
+          <Library label="The Glimpse library searching its text. Type any word." />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="notch">
+      <div class="wrap split notch-split">
+        <div class="head reveal">
+          <h2>Point at the notch. <span>Your shot lands in it.</span></h2>
+          <p>On a MacBook with a notch, the notch becomes Glimpse. Hover it for every capture and your last three shots. Take one and it drops back in with its name, ready to copy, mark up or beautify.</p>
+          <p class="label">Other screens keep the corner preview.</p>
+        </div>
+        <div class="stage reveal" id="stage" aria-label="Animated demo: the notch opens, an area is captured and named, and the file lands on the Desktop">
+          <div class="screen">
+            <div class="menubar">
+              <div class="mb-left"><b>Safari</b><span>File</span><span>Edit</span><span>View</span></div>
+              <div class="mb-right"><Mark size={13} upper="#fff" /><span class="mono">Mon 30 Nov 11:42</span></div>
+            </div>
+            <div class="island" id="island" data-mode="closed">
+              <div class="pane pane-menu">
+                <div class="acts">
+                  <span class="act" data-act><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/></svg>Area</span>
+                  <span class="act"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17"/></svg>Window</span>
+                  <span class="act"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg>Screen</span>
+                  <span class="act"><svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M12 8v8M9.5 13.5L12 16l2.5-2.5"/></svg>Scroll</span>
+                </div>
+              </div>
+              <div class="pane pane-busy"><Mark size={12} upper="#fff" /><i class="ring"></i></div>
+              <div class="pane pane-result">
+                <span class="thumb"><MiniDoc kind="pricing" /></span>
+                <div class="res-meta">
+                  <span class="res-name mono" id="res-name"></span>
+                  <span class="res-btns"><b>Copy</b><b>Edit</b><b>Beautify</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="page" aria-hidden="true">
+              <div class="page-bar"><i></i><i></i><i></i></div>
+              <div id="plans"><MiniDoc kind="pricing" /></div>
+              <div class="sel" id="sel"><em class="mono" id="sel-dims"></em></div>
+            </div>
+            <ol class="desktop" id="desktop" aria-hidden="true">
+              <li class="file"><span class="ficon"></span><span class="fname mono">terminal-error-building.png</span></li>
+              <li class="file"><span class="ficon"></span><span class="fname mono">preview-invoice-details.png</span></li>
+            </ol>
+            <div class="flash" id="flash"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" id="edit">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2>Mark it up. <span>Then make it presentable.</span></h2>
+          <p>Arrows, boxes, steps and highlights that snap to the words they cover. Beautify then sets it on a gradient, mesh or pattern for a post or a pull request.</p>
+        </div>
+        <div class="pair">
+          <figure class="frame card reveal">
+            <figcaption><b>Markup editor</b><span>Eight tools, eight colours, one key each.</span></figcaption>
+            <Editor />
+          </figure>
+          <figure class="frame card reveal">
+            <figcaption><b>Beautify</b><span>Pick a background, drag the sliders.</span></figcaption>
+            <Beautify />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safe">
+      <div class="wrap split">
+        <div class="head reveal">
+          <h2>Share it <span>without what's private.</span></h2>
+          <p>Safe copy blurs emails, API keys, tokens and card numbers in everything you copy. The file on disk never changes.</p>
+          <label class="switch">
+            <input type="checkbox" id="safe-toggle" checked />
+            <span class="track"><span class="knob"></span></span>
+            Safe copy
+          </label>
+        </div>
+        <div class="dialog reveal" id="clip" data-safe="true">
+          <div class="dialog-head"><b>Copied to clipboard</b><span class="mono">⌘V</span></div>
+          <dl>
+            <div><dt>Contact</dt><dd><span class="secret mono">julie.martin@acme.io</span></dd></div>
+            <div><dt>API key</dt><dd><span class="secret mono">sk_live_51NfQx8Ck2Lr9Vw</span></dd></div>
+            <div><dt>Card</dt><dd><span class="secret mono">4242 4242 4242 4242</span></dd></div>
+            <div><dt>Plan</dt><dd>Team, billed yearly</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" id="privacy">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2>It never leaves <span>your Mac.</span></h2>
+          <p>Every step runs on your Mac with Apple's own frameworks. No account, no uploads, no analytics, and it works offline.</p>
+        </div>
+        <ol class="grid4 reveal">
+          {privacy.map((p, i) => (
+            <li><span class="label mono">0{i + 1}</span><b>{p.title}</b><span>{p.via}</span></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="more">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2>And the rest <span>a screenshot needs.</span></h2>
+        </div>
+        <dl class="grid3 reveal">
+          {extras.map((e) => (<div><dt>{e.title}</dt><dd>{e.body}</dd></div>))}
+        </dl>
+        <ul class="icons reveal" aria-label="App icons">
+          {(["classic", "daylight", "electric", "ink", "aurora", "paper"] as const).map((s) => (
+            <li><AppIcon style={s} size={64} /><span>{s[0].toUpperCase() + s.slice(1)}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap closing-wrap" id="download">
+      <div class="closing">
+        <div class="closing-copy">
+          <h2>Your Desktop, <span>finally quiet.</span></h2>
+          <p>Free, open source, and yours. Read the code, file an issue, or just download it.</p>
+          <div class="ctas">
+            <a class="btn btn-white" href={dmg}>Download Glimpse {version}</a>
+            <a class="btn btn-ghost" href={repo}>Star on GitHub</a>
+          </div>
+        </div>
+        <ol class="install">
+          <li><span><b>Open Glimpse.dmg</b> and drag Glimpse into Applications.</span></li>
+          <li><span><b>Open it once from System Settings,</b> Privacy &amp; Security, Open Anyway. It isn't notarized yet.</span></li>
+          <li><span><b>Allow screen recording</b> when the welcome tour asks. That's all.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap split faq-split">
+        <div class="head">
+          <h2>Questions, <span>answered.</span></h2>
+        </div>
+        <div class="faq">
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <a class="brand" href="/"><Mark size={18} upper="#121212" />Glimpse</a>
+        <nav aria-label="Footer">
+          <a href={dmg}>Download</a>
+          <a href={repo}>GitHub</a>
+          <a href={`${repo}/releases`}>Releases</a>
+          <a href={`${repo}/issues`}>Report an issue</a>
+        </nav>
+      </div>
+      <p class="wordmark" aria-hidden="true">Glimpse</p>
+      <p class="label">© 2026 Glimpse · Free and open source · macOS 26 or later</p>
+    </div>
+  </footer>
+</Layout>
+
+<script>
+  import "../scripts/page.ts";
+</script>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, #fff 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav-inner { height: 60px; display: flex; align-items: center; gap: 40px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font: 500 15px/1 var(--text); text-decoration: none; }
+  .nav nav { display: flex; gap: 26px; font-size: 14px; color: var(--ink-2); }
+  .nav nav a, .nav-link { text-decoration: none; transition: color .2s; }
+  .nav nav a:hover, .nav-link:hover { color: var(--ink); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--ink-2); }
+  .nav-right .btn { height: 34px; padding: 0 14px; font-size: 13.5px; }
+
+  .hero { padding-top: clamp(64px, 9vw, 120px); }
+  .hero-copy { text-align: center; display: grid; justify-items: center; }
+  .hero h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: 1.02; letter-spacing: -0.03em; }
+  .lede { margin-top: 22px; max-width: 52ch; font-size: 17px; color: var(--ink-2); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .hero-copy .ctas { justify-content: center; }
+  .meta { margin-top: 16px; font-size: 13px; color: var(--ink-3); }
+  .hero-frame { margin: clamp(48px, 6vw, 72px) 0 0; padding: clamp(16px, 4.5vw, 64px); border: 0; isolation: isolate;
+    background: radial-gradient(60% 80% at 12% 18%, #6f8bff 0%, transparent 60%), radial-gradient(55% 75% at 92% 12%, #b48cff 0%, transparent 62%), radial-gradient(60% 70% at 85% 100%, #ff9ec4 0%, transparent 60%), radial-gradient(55% 70% at 8% 100%, #5fd3c4 0%, transparent 60%), #8fa2ff; }
+  .wide-frame { isolation: isolate; border: 0;
+    background: radial-gradient(60% 80% at 15% 20%, #ffb38a 0%, transparent 60%), radial-gradient(60% 75% at 90% 15%, #ffd98a 0%, transparent 60%), radial-gradient(60% 75% at 80% 100%, #ff8fab 0%, transparent 60%), #f7a7a0 !important; }
+  .hero-frame::before, .wide-frame::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .28; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .keys { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-top: 0; }
+  .keys li { display: grid; gap: 2px; padding: 20px 22px; border-left: 1px solid var(--line); }
+  .keys li:first-child { border-left: 0; }
+  .keys kbd { font-size: 20px; letter-spacing: .02em; margin-bottom: 10px; }
+  .keys b { font-weight: 500; }
+  .keys span { font-size: 13px; color: var(--ink-3); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .tint { background: var(--soft); border-block: 1px solid var(--line); }
+  .tint .frame { background: #fff; }
+
+  .ledger { border: 1px solid var(--line); background: #fff; font-size: 13.5px; }
+  .ledger-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 76px; gap: 18px; padding: 15px 18px; border-top: 1px solid var(--line); align-items: baseline; }
+  .ledger-head { border-top: 0; background: var(--soft); font-size: 12.5px; color: var(--ink-3); padding-block: 11px; }
+  .ledger .from { color: var(--ink-3); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ledger .to { color: var(--ink); overflow-wrap: anywhere; min-height: 1.6em; }
+  .ledger .app { color: var(--ink-2); text-align: right; }
+  .ledger-row.typing .to::after { content: ""; display: inline-block; width: 1px; height: 1.05em; margin-left: 1px; background: var(--ink); vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
+  .ledger-note { padding: 12px 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .wide-frame { margin: 48px 0 0; padding: clamp(20px, 4vw, 56px); }
+  .card :global(.ed), .card :global(.bt) { height: 420px; }
+  .pair { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line); }
+  .pair .card { border: 0; margin: 0; padding: 28px 28px 32px; display: grid; gap: 22px; align-content: start; }
+  .pair .card + .card { border-left: 1px solid var(--line); }
+  .card figcaption { display: grid; gap: 2px; }
+  .card figcaption b { font-weight: 500; }
+  .card figcaption span { color: var(--ink-3); font-size: 13.5px; }
+
+  .notch-split { align-items: center; }
+  .stage { border: 1px solid var(--line); padding: 10px; background: var(--soft); }
+  .screen { position: relative; aspect-ratio: 16 / 10.5; overflow: hidden; container-type: inline-size; background:
+    radial-gradient(60% 70% at 25% 30%, #6a6a6a 0%, transparent 60%),
+    radial-gradient(50% 60% at 80% 80%, #3a3a3a 0%, transparent 65%),
+    linear-gradient(160deg, #262626, #0d0d0d); }
+  .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); z-index: 4; }
+  .menubar { position: absolute; inset: 0 0 auto; height: 6cqw; min-height: 24px; display: flex; align-items: center; justify-content: space-between; padding: 0 2.4cqw; font-size: clamp(9px, 1.8cqw, 12.5px); color: #fff; background: rgba(20,20,20,.35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 3; }
+  .mb-left, .mb-right { display: flex; align-items: center; gap: 2.2cqw; }
+  .mb-left b { font-weight: 600; }
+  .mb-right .mono { font-size: .92em; }
+  .island { --nw: 19cqw; position: absolute; top: 0; left: 50%; translate: -50% 0; width: var(--nw); height: 6cqw; min-height: 24px; background: #000; border-radius: 0 0 1.8cqw 1.8cqw; z-index: 5; transition: width .55s var(--ease-spring), height .55s var(--ease-spring), border-radius .55s var(--ease-spring); }
+  .island::before, .island::after { content: ""; position: absolute; top: 0; width: 1.4cqw; height: 1.4cqw; opacity: 0; transition: opacity .2s; }
+  .island::before { left: -1.4cqw; background: radial-gradient(circle at 0 100%, transparent 1.4cqw, #000 calc(1.4cqw + .5px)); }
+  .island::after { right: -1.4cqw; background: radial-gradient(circle at 100% 100%, transparent 1.4cqw, #000 calc(1.4cqw + .5px)); }
+  .island:not([data-mode="closed"])::before, .island:not([data-mode="closed"])::after { opacity: 1; }
+  .island[data-mode="menu"] { width: 64cqw; height: 24cqw; border-radius: 0 0 4.4cqw 4.4cqw; box-shadow: 0 24px 50px -16px rgba(0,0,0,.6); }
+  .island[data-mode="busy"] { width: calc(var(--nw) + 12cqw); }
+  .island[data-mode="result"] { width: 58cqw; height: 18cqw; border-radius: 0 0 4cqw 4cqw; box-shadow: 0 24px 50px -16px rgba(0,0,0,.6); }
+  .pane { position: absolute; inset: 0; opacity: 0; transform: scale(.96); transform-origin: top center; pointer-events: none; transition: opacity .16s, transform .16s; }
+  .island[data-mode="menu"] .pane-menu, .island[data-mode="busy"] .pane-busy, .island[data-mode="result"] .pane-result { opacity: 1; transform: none; transition: opacity .35s .1s var(--ease-out), transform .45s .1s var(--ease-out); }
+  .pane-menu { padding: 8cqw 2.4cqw 2.4cqw; }
+  .acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2cqw; }
+  .act { display: grid; justify-items: center; gap: 1cqw; padding: 2cqw .6cqw; border-radius: 2.2cqw; background: rgba(255,255,255,.07); color: #fff; font: 500 clamp(8px, 1.8cqw, 12px)/1 var(--text); transition: background .2s; }
+  .act.on { background: rgba(255,255,255,.18); }
+  .act svg { width: 3.6cqw; height: 3.6cqw; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .pane-busy { display: flex; align-items: center; justify-content: space-between; padding: 0 2.3cqw; }
+  .ring { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; border: 2px solid var(--blue); border-right-color: transparent; animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .pane-result { display: flex; align-items: center; gap: 2.4cqw; padding: 6.2cqw 2.6cqw 2.2cqw; }
+  .thumb { flex: none; width: 15cqw; border-radius: 1.2cqw; overflow: hidden; }
+  .res-meta { display: grid; gap: 1.6cqw; min-width: 0; }
+  .res-name { font-size: clamp(8px, 2cqw, 12.5px); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .res-btns { display: flex; gap: 1cqw; }
+  .res-btns b { font: 500 clamp(7px, 1.6cqw, 11px)/1 var(--text); padding: 1.1cqw 1.8cqw; border-radius: 1.2cqw; background: rgba(255,255,255,.12); color: #fff; }
+  .res-btns b:first-child { background: var(--blue); }
+  .page { position: absolute; left: 6%; top: 15%; width: 58%; border-radius: 1.6cqw; background: #fff; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); z-index: 1; }
+  .page-bar { height: 4.6cqw; display: flex; align-items: center; gap: 1cqw; padding: 0 2cqw; border-bottom: 1px solid #eee; }
+  .page-bar i { width: 1.5cqw; height: 1.5cqw; border-radius: 50%; background: #ff5f57; }
+  .page-bar i:nth-child(2) { background: #febc2e; } .page-bar i:nth-child(3) { background: #28c840; }
+  .sel { position: absolute; border: 1px solid #fff; box-shadow: 0 0 0 999px rgba(0,0,0,.3); opacity: 0; pointer-events: none; }
+  .sel.on { opacity: 1; }
+  .sel em { position: absolute; right: 0; top: calc(100% + 5px); font-style: normal; font-size: clamp(7px, 1.4cqw, 10px); color: #fff; background: rgba(0,0,0,.6); padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+  .desktop { position: absolute; right: 3cqw; top: 12cqw; width: 30%; margin: 0; padding: 0; list-style: none; display: grid; gap: 2.4cqw; z-index: 2; }
+  .file { display: grid; justify-items: center; gap: .8cqw; text-align: center; transition: transform .6s var(--ease-spring), opacity .5s; }
+  .file.new { opacity: 0; transform: translateY(-10px) scale(.9); }
+  .ficon { width: 6.5cqw; aspect-ratio: 4/5; border-radius: .6cqw; background: linear-gradient(#fff, #e4e4e4); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .fname { font-size: clamp(7px, 1.45cqw, 10px); color: #fff; background: rgba(0,0,0,.4); padding: .3cqw 1cqw; border-radius: .8cqw; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file.hl .fname { background: var(--blue); }
+  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 6; }
+  .flash.go { animation: flash .45s ease-out; }
+  @keyframes flash { from { opacity: .45; } to { opacity: 0; } }
+
+  .switch { display: inline-flex; align-items: center; gap: 12px; font-weight: 500; font-size: 14px; cursor: pointer; margin-top: 10px; width: fit-content; }
+  .switch input { position: absolute; opacity: 0; }
+  .track { width: 38px; height: 22px; border-radius: 11px; background: #d9d9d6; position: relative; transition: background .25s; }
+  .knob { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .3s var(--ease-out); }
+  .switch input:checked + .track { background: var(--ink); }
+  .switch input:checked + .track .knob { transform: translateX(16px); }
+  .switch input:focus-visible + .track { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+  .dialog { border: 1px solid var(--line); background: #fff; box-shadow: 0 30px 60px -30px rgba(0,0,0,.18); }
+  .dialog-head { display: flex; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .dialog-head b { font-weight: 500; }
+  .dialog-head span { color: var(--ink-3); }
+  .dialog dl { margin: 0; }
+  .dialog dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); align-items: center; }
+  .dialog dl div:last-child { border-bottom: 0; }
+  .dialog dt { color: var(--ink-3); font-size: 13.5px; }
+  .dialog dd { margin: 0; font-size: 14px; }
+  .secret { position: relative; display: inline-block; }
+  .secret::after { content: ""; position: absolute; inset: -3px -5px; background: conic-gradient(#c9c9c6 25%, #e2e2df 0 50%, #d3d3d0 0 75%, #ebebe8 0) 0 0 / 8px 8px; clip-path: inset(0 100% 0 0); transition: clip-path .7s var(--ease-out); }
+  .dialog[data-safe="true"] .secret::after { clip-path: inset(0 0 0 0); }
+
+  .grid4 { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: #fff; }
+  .grid4 li { display: grid; gap: 4px; padding: 24px 24px 28px; border-left: 1px solid var(--line); align-content: start; }
+  .grid4 li:first-child { border-left: 0; }
+  .grid4 .label { margin-bottom: 28px; }
+  .grid4 b { font-weight: 500; font-size: 16px; }
+  .grid4 span:last-child { color: var(--ink-2); font-size: 14px; }
+
+  .grid3 { margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .grid3 div { padding: 24px 24px 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .grid3 dt { font-weight: 500; }
+  .grid3 dd { margin: 6px 0 0; color: var(--ink-2); font-size: 14px; }
+  .icons { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px 28px; }
+  .icons li { display: grid; justify-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-3); }
+  .icons li:first-child span { color: var(--ink); }
+
+  .closing-wrap { padding-block: clamp(24px, 4vw, 48px) clamp(72px, 9vw, 120px); }
+  .closing { position: relative; overflow: hidden; color: #fff; padding: clamp(40px, 7vw, 96px) clamp(24px, 6vw, 80px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: end;
+    background: radial-gradient(45% 60% at 22% 35%, #5c5c5c 0%, transparent 70%), radial-gradient(40% 55% at 85% 90%, #444 0%, transparent 70%), #0c0c0c; }
+  .closing::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .closing > * { position: relative; z-index: 1; }
+  .closing h2 { font-size: clamp(36px, 5vw, 60px); line-height: 1.04; }
+  .closing h2 span { color: #9a9a96; }
+  .closing-copy p { margin-top: 16px; color: #bdbdb9; font-size: 16px; max-width: 40ch; }
+  .btn-white { background: #fff; color: var(--ink); }
+  .btn-white:hover { background: #e9e9e6; }
+  .btn-ghost { color: #fff; border-color: rgba(255,255,255,.3); }
+  .btn-ghost:hover { border-color: #fff; }
+  .install { margin: 0; padding: 0; list-style: none; counter-reset: s; font-size: 14px; color: #bdbdb9; }
+  .install li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0, 1fr); padding: 14px 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .install li::before { content: counter(s, decimal-leading-zero); font: 500 12px/1.9 var(--mono); color: #8a8a86; }
+  .install b { color: #fff; font-weight: 500; }
+
+  .faq-split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px 0; font-size: 16px; font-weight: 500; cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg { flex: none; color: var(--ink-3); transition: transform .3s var(--ease-out); }
+  .faq details[open] summary svg { transform: rotate(45deg); color: var(--ink); }
+  .faq p { padding: 0 40px 22px 0; color: var(--ink-2); max-width: 64ch; }
+
+  .foot { border-top: 1px solid var(--line); padding-block: 40px 28px; overflow: hidden; }
+  .foot-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .foot nav { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); }
+  .foot nav a { text-decoration: none; }
+  .foot nav a:hover { color: var(--ink); }
+  .wordmark { font: 400 clamp(96px, 22vw, 300px)/0.85 var(--serif); letter-spacing: -0.04em; color: var(--soft-2); margin: 40px 0 24px; white-space: nowrap; }
+
+  @media (max-width: 960px) {
+    .split, .faq-split, .closing, .pair { grid-template-columns: minmax(0, 1fr); }
+    .pair .card + .card { border-left: 0; border-top: 1px solid var(--line); }
+    .keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .keys li:nth-child(4) { border-left: 0; }
+    .keys li:nth-child(n + 4) { border-top: 1px solid var(--line); }
+    .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid4 li:nth-child(3) { border-left: 0; }
+    .grid4 li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .nav nav, .nav-link { display: none; }
+    .hero-frame { height: clamp(220px, 70vw, 360px); }
+    .keys { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .keys li { border-left: 0; border-top: 1px solid var(--line); }
+    .keys li:nth-child(even) { border-left: 1px solid var(--line); }
+    .keys li:first-child, .keys li:nth-child(2) { border-top: 0; }
+    .ledger-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .ledger .app { text-align: left; }
+    .ledger-head span:not(:first-child) { display: none; }
+    .grid4, .grid3 { grid-template-columns: minmax(0, 1fr); }
+    .grid4 li { border-left: 0; border-top: 1px solid var(--line); }
+    .grid4 li:first-child { border-top: 0; }
+  }
+</style>

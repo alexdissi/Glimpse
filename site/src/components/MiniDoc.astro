@@ -1,0 +1,114 @@
+---
+import type { DocKind } from "../data/shots";
+interface Props { kind: DocKind }
+const { kind } = Astro.props;
+const bars = [36, 44, 42, 52, 60, 56, 68, 74, 70, 84, 92, 100];
+---
+<div class={`doc doc-${kind}`} aria-hidden="true">
+  {kind === "pricing" && (
+    <>
+      <div class="d-bar"><b>Lumen</b><span>Product</span><span>Pricing</span><span>Docs</span></div>
+      <div class="d-body">
+        <p class="d-h">Pricing that scales with your team</p>
+        <p class="d-s">Start free. Upgrade when you need analytics and SSO.</p>
+        <div class="plans">
+          <div><span>Starter</span><b>$0</b><i></i><i></i></div>
+          <div class="hot"><span>Team</span><b>$12</b><i></i><i></i></div>
+          <div><span>Enterprise</span><b>Custom</b><i></i><i></i></div>
+        </div>
+      </div>
+    </>
+  )}
+  {kind === "invoice" && (
+    <div class="d-body inv">
+      <div class="inv-top"><div><p class="d-h">Invoice</p><p class="d-s">INV-0042 · 28 Nov 2026</p></div><p class="d-s r">Acme Studio<br />Paris</p></div>
+      <div class="rows"><i></i><i></i><i></i></div>
+      <p class="total"><span>Total due</span> <b>2,400.00 EUR</b></p>
+    </div>
+  )}
+  {kind === "terminal" && (
+    <div class="d-body term">
+      <p class="g">~/northwind-web on main</p>
+      <p>$ npm run build</p>
+      <p class="m">&gt; next build</p>
+      <p class="r">Error: Cannot find module 'sharp'</p>
+      <p class="m">Require stack: next.config.js</p>
+      <p class="y">npm ERR! code 1</p>
+    </div>
+  )}
+  {kind === "chart" && (
+    <>
+      <div class="d-bar"><b>Northwind</b><span>Overview</span><span>Funnels</span></div>
+      <div class="d-body">
+        <p class="d-h">Weekly signups</p>
+        <div class="stats"><span><b>4,812</b> +18%</span><span><b>41.2%</b></span><span><b>2.4%</b></span></div>
+        <div class="bars">{bars.map((h) => <i style={`height:${h}%`}></i>)}</div>
+      </div>
+    </>
+  )}
+  {kind === "chat" && (
+    <>
+      <div class="d-bar"><b># release-2-4</b></div>
+      <div class="d-body chat">
+        {[0, 1, 2, 3].map((i) => (<div class="msg"><i></i><div><b></b><span style={`width:${[88, 70, 80, 52][i]}%`}></span></div></div>))}
+      </div>
+    </>
+  )}
+  {kind === "docs" && (
+    <>
+      <div class="d-bar"><b>Ferro Docs</b><span>Ownership</span><span>Borrowing</span></div>
+      <div class="d-body docs">
+        <div class="side"><i></i><i></i><i class="on"></i><i></i></div>
+        <div>
+          <p class="d-h">References and Borrowing</p>
+          <div class="lines"><i></i><i></i></div>
+          <pre>fn len(s: &amp;String)</pre>
+          <div class="lines"><i></i><i style="width:60%"></i></div>
+        </div>
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .doc { container-type: inline-size; width: 100%; aspect-ratio: 16 / 10; background: #fff; color: #161616; overflow: hidden; font-family: var(--text); display: flex; flex-direction: column; }
+  .d-bar { display: flex; align-items: center; gap: 4cqw; height: 9cqw; padding: 0 5cqw; border-bottom: 1px solid #ececea; font-size: 3.2cqw; color: #8a8a86; flex: none; }
+  .d-bar b { color: #161616; font-weight: 600; margin-right: 2cqw; }
+  .d-body { padding: 5cqw 6cqw; display: grid; gap: 2.4cqw; align-content: start; flex: 1; }
+  .d-h { font-size: 6cqw; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; }
+  .d-s { font-size: 3cqw; color: #8a8a86; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; margin-top: 2cqw; }
+  .plans div { border: 1px solid #e6e6e4; border-radius: 1.6cqw; padding: 3cqw; display: grid; gap: 1.4cqw; }
+  .plans div.hot { border-color: #121212; }
+  .plans span { font-size: 2.6cqw; color: #5f5f5c; }
+  .plans b { font-size: 6cqw; font-weight: 700; letter-spacing: -0.03em; }
+  .plans i, .rows i, .lines i { display: block; height: 1.4cqw; border-radius: 1cqw; background: #ededeb; }
+  .plans i + i { width: 70%; }
+  .inv { background: #fbfbf9; }
+  .inv-top { display: flex; justify-content: space-between; }
+  .r { text-align: right; }
+  .rows { display: grid; gap: 3cqw; margin-top: 5cqw; padding-top: 3cqw; border-top: 1px solid #e6e6e4; }
+  .rows i:nth-child(2) { width: 80%; } .rows i:nth-child(3) { width: 64%; }
+  .total { margin-top: 5cqw; text-align: right; font-size: 3.6cqw; }
+  .total span { color: #8a8a86; }
+  .doc-terminal { background: #141414; }
+  .term { font-family: var(--mono); font-size: 3.2cqw; color: #d8d8d5; gap: 1.6cqw; }
+  .term .g { color: #9bd6a6; } .term .m { color: #7c7c78; } .term .r { color: #ff8a80; } .term .y { color: #e8c07a; }
+  .stats { display: flex; gap: 6cqw; font-size: 2.8cqw; color: #2f9e62; }
+  .stats b { font-size: 5cqw; color: #161616; margin-right: 1cqw; }
+  .bars { display: flex; align-items: flex-end; gap: 1.6cqw; height: 26cqw; border-bottom: 1px solid #e6e6e4; }
+  .bars i { flex: 1; background: #161616; border-radius: .8cqw .8cqw 0 0; }
+  .chat { gap: 4cqw; }
+  .msg { display: flex; gap: 3cqw; align-items: start; }
+  .msg > i { width: 7cqw; height: 7cqw; border-radius: 1.6cqw; background: #e4e4e1; flex: none; }
+  .msg div { flex: 1; display: grid; gap: 1.4cqw; }
+  .msg b { display: block; width: 22%; height: 1.8cqw; border-radius: 1cqw; background: #2a2a2a; }
+  .msg span { display: block; height: 1.6cqw; border-radius: 1cqw; background: #e4e4e1; }
+  .docs { grid-template-columns: 22cqw 1fr; gap: 5cqw; padding-left: 0; }
+  .side { display: grid; gap: 3cqw; padding: 0 0 0 5cqw; border-right: 1px solid #ececea; align-content: start; }
+  .side i { display: block; height: 1.6cqw; border-radius: 1cqw; background: #e8e8e6; width: 80%; }
+  .side i.on { background: #161616; }
+  .docs > div:last-child { display: grid; gap: 2.4cqw; align-content: start; }
+  .lines { display: grid; gap: 1.8cqw; }
+  pre { margin: 0; font: 2.8cqw/1.4 var(--mono); background: #f4f4f2; border-radius: 1.4cqw; padding: 2.4cqw 3cqw; color: #333; }
+</style>

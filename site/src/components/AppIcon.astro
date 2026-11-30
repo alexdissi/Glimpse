@@ -1,0 +1,27 @@
+---
+const styles = {
+  classic: { top: "#2b2d33", bottom: "#0d0e10", mark: "#ffffff", lower: undefined },
+  daylight: { top: "#ffffff", bottom: "#e9eaee", mark: "#0f1011", lower: undefined },
+  electric: { top: "#7088ff", bottom: "#3f58f0", mark: "#ffffff", lower: undefined },
+  ink: { top: "#0a0a0b", bottom: "#000000", mark: "#ffffff", lower: "#4f6bff" },
+  aurora: { top: "#6a7dff", bottom: "#a35cff", mark: "#ffffff", lower: undefined },
+  paper: { top: "#f6f3ec", bottom: "#e8e3d6", mark: "#1d1d1f", lower: "#4f6bff" },
+} as const;
+interface Props { style?: keyof typeof styles; size?: number; class?: string }
+const { style = "classic", size = 96, class: className } = Astro.props;
+const s = styles[style];
+const id = `i${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class={className} width={size} height={size} viewBox="0 0 120 120" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={s.top} /><stop offset="1" stop-color={s.bottom} /></linearGradient>
+    <linearGradient id={`${id}h`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+    <clipPath id={`${id}c`}><rect x="16" y="16" width="68" height="68" rx="17" /></clipPath>
+  </defs>
+  <rect x="10" y="10" width="100" height="100" rx="23" fill={`url(#${id}g)`} stroke="rgba(128,128,128,.28)" stroke-width=".8" />
+  <rect x="10.5" y="10.5" width="99" height="48" rx="22.5" fill={`url(#${id}h)`} />
+  <g transform="translate(26 26) scale(.68)" clip-path={`url(#${id}c)`}>
+    <path d="M0 0H95L0 95Z" fill={s.mark} />
+    <path d="M100 5V100H5Z" fill={s.lower ?? s.mark} opacity={s.lower ? 1 : 0.38} />
+  </g>
+</svg>
