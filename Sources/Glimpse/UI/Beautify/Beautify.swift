@@ -120,7 +120,33 @@ enum BeautifyRenderer {
         return corners.contains { x, y in pixels[(y * side + x) * 4 + 3] < 128 }
     }
 
-    static func render(_ image: CGImage, style: BeautifyStyle) -> CGImage? {
+    static func trimmedToOpaque(_ image: CGImage) -> (image: CGImage, radius: CGFloat) {
+        let width = image.width, height = image.height
+        guard width > 2, height > 2, let context = CGContext(
+            data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ), let data = context.data else { return (image, 0) }
+        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        let pixels = data.bindMemory(to: UInt8.self, capacity: width * height * 4)
+        func opaque(_ x: Int, _ y: Int) -> Bool { pixels[(y * width + x) * 4 + 3] > 230 }
+        var top = 0, bottom = height - 1, left = 0, right = width - 1
+        let midX = width / 2, midY = height / 2
+        while top < midY, !opaque(midX, top) { top += 1 }
+        while bottom > midY, !opaque(midX, bottom) { bottom -= 1 }
+        while left < midX, !opaque(left, midY) { left += 1 }
+        while right > midX, !opaque(right, midY) { right -= 1 }
+        let rect = CGRect(x: left, y: top, width: right - left + 1, height: bottom - top + 1)
+        guard rect.width > CGFloat(width) * 0.3, rect.height > CGFloat(height) * 0.3 else { return (image, 0) }
+        var inset = 0
+        while inset < min(right - left, bottom - top) / 4, !opaque(left + inset, top + inset) { inset += 1 }
+        let radius = CGFloat(inset) * 3.41
+        return (image.cropping(to: rect) ?? image, radius)
+    }
+
+    static func render(_ source: CGImage, style: BeautifyStyle) -> CGImage? {
+        let transparent = style.frame == .none && hasTransparentEdges(source)
+        let trimmed = transparent ? trimmedToOpaque(source) : (image: source, radius: 0)
+        let image = trimmed.image
         let width = CGFloat(image.width), height = CGFloat(image.height)
         let longest = max(width, height)
         let chrome: CGFloat = style.frame == .none ? 0 : max(16, longest * 0.03)
@@ -153,7 +179,8 @@ enum BeautifyRenderer {
         let radius = max(style.corner * longest, style.frame == .none ? 0 : chrome * 0.45)
         let path = CGPath(roundedRect: contentRect, cornerWidth: radius, cornerHeight: radius, transform: nil)
         let imageRect = CGRect(x: contentRect.minX, y: contentRect.minY, width: width, height: height)
-        if style.frame == .none, hasTransparentEdges(image) {
+        if transparent {
+            let windowRadius = max(trimmed.radius, style.corner * longest)
             context.saveGState()
             if style.shadow > 0 {
                 context.setShadow(
@@ -162,7 +189,11 @@ enum BeautifyRenderer {
                     color: NSColor.black.withAlphaComponent(0.5 * style.shadow).cgColor
                 )
             }
+            context.beginTransparencyLayer(auxiliaryInfo: nil)
+            context.addPath(CGPath(roundedRect: imageRect, cornerWidth: windowRadius, cornerHeight: windowRadius, transform: nil))
+            context.clip()
             context.draw(image, in: imageRect)
+            context.endTransparencyLayer()
             context.restoreGState()
             if let logo = style.logo { drawLogo(logo, in: context, canvas: canvas) }
             return context.makeImage()
