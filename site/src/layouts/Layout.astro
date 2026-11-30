@@ -11,20 +11,26 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/icon.png" />
+    <meta property="og:image" content="https://glimpse-phi-plum.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://glimpse-phi-plum.vercel.app/og.png" />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/png" href="/icon.png" />
     <script is:inline>document.documentElement.classList.add("js")</script>
   </head>
   <body>
     <Fragment set:html={`<!--
-THESIS: A calm, ledger-like page in Midday's language where the real Glimpse app does the talking: named files, search, notch. It refuses the dark neon SaaS hero, gradient blobs and floating feature cards.
-OWN-WORLD: White and warm greys (#ffffff, #f6f6f5, rules #e6e6e4), ink #121212, Hedvig Letters Serif headlines with a grey second clause, Geist text, Geist Mono for file names and keys, square black buttons, 1px ruled frames and tables, one grainy black-and-white panel. Colour only comes from the real app captures.
-STORY: Understand that Glimpse names and indexes every screenshot on the Mac, believe it from real captures and live demos, download the free DMG or open GitHub.
-FIRST VIEWPORT: Centered serif headline, one grey sentence, black Download and outlined GitHub buttons, meta line; directly under it a ruled grey frame holding the real Glimpse library window, cropped at the fold.
-FORM: User-pinned direction (Midday's UI via Mobbin), seed key: user-pinned, no roll.
+THESIS: Same family as murmur.dissi.fr: a black night page where the real Glimpse interface, rebuilt in HTML and working, is the proof. Refuses stock screenshots and generic SaaS cards.
+OWN-WORLD: Black #000 canvas, blue #4f6bff glow and accent, Bricolage Grotesque display, Geist text, Geist Mono for names and keys, floating pill nav, white pill CTA, dark macOS windows in a glowing gradient frame, tinted bento cells, green privacy checks.
+STORY: See screenshots get real names, try the library, editor and Beautify in the page, trust it is on-device and free, download.
+FIRST VIEWPORT: Floating nav, notch chip, two-line white headline centred, grey lede, white Download pill with the ⇧⌘2 hint, meta line, then the library window in its glowing frame.
+FORM: User-pinned direction (dark like Murmur), seed key: user-pinned, no roll.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 -->`} />
     <slot />

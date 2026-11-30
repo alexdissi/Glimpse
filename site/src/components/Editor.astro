@@ -32,14 +32,14 @@ const colors = ["#ff453a", "#ff9f0a", "#ffd60a", "#32d74b", "#0a84ff", "#bf5af2"
 </div>
 
 <style>
-  .mac { --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; font-family: var(--sys); color: #1d1d1f; }
-  .ed { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 380px; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 .5px rgba(0,0,0,.22), 0 30px 60px -30px rgba(0,0,0,.3); }
+  .mac { --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; font-family: var(--sys); color: #f5f5f7; }
+  .ed { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 380px; background: #1c1c1e; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 .5px rgba(255,255,255,.16), 0 30px 60px -30px rgba(0,0,0,.8); }
   .bar { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; flex: none; }
   .lights { display: flex; gap: 7px; margin-right: 6px; }
   .lights i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
-  .glass { display: inline-flex; align-items: center; background: rgba(255,255,255,.82); border-radius: 999px; box-shadow: 0 0 0 .5px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.08); color: #3a3a3c; }
+  .glass { display: inline-flex; align-items: center; background: rgba(40,40,44,.92); border-radius: 999px; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.16), 0 4px 14px rgba(0,0,0,.4); color: #e5e5ea; }
   .pair { height: 30px; gap: 14px; padding: 0 11px; }
-  .canvas { flex: 1; display: grid; place-items: center; padding: 22px 26px 70px; background: #ececee radial-gradient(rgba(0,0,0,.12) 1px, transparent 1.2px) 0 0 / 16px 16px; }
+  .canvas { flex: 1; display: grid; place-items: center; padding: 22px 26px 70px; background: #141416 radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.2px) 0 0 / 16px 16px; }
   .doc { position: relative; width: 100%; max-width: 440px; box-shadow: 0 0 0 .5px rgba(0,0,0,.1), 0 14px 34px -14px rgba(0,0,0,.35); }
   .marks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .hl { fill: rgba(255, 214, 10, .45); transform-origin: left; transform: scaleX(0); transition: transform .8s var(--ease-out) .2s; }
@@ -54,12 +54,12 @@ const colors = ["#ff453a", "#ff9f0a", "#ffd60a", "#32d74b", "#0a84ff", "#bf5af2"
   .b1 { left: 2%; top: 14%; } .b2 { left: 33%; top: 59%; }
   .ed.in .b1 { transform: scale(1); transition-delay: 1.2s; } .ed.in .b2 { transform: scale(1); transition-delay: 1.35s; }
   .tools { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; gap: 1px; padding: 4px 6px; max-width: calc(100% - 20px); overflow-x: auto; }
-  .tool, .sw { all: unset; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: #1d1d1f; cursor: pointer; flex: none; }
-  .tool:hover { background: rgba(0,0,0,.06); }
-  .tool.on { background: #2c2c2e; color: #fff; }
+  .tool, .sw { all: unset; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: #f5f5f7; cursor: pointer; flex: none; }
+  .tool:hover { background: rgba(255,255,255,.08); }
+  .tool.on { background: #f5f5f7; color: #000; }
   .tool:focus-visible, .sw:focus-visible { outline: 2px solid #4f6bff; outline-offset: 1px; }
   .sw::after { content: ""; width: 15px; height: 15px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 .5px rgba(0,0,0,.25); }
-  .sw.on { box-shadow: inset 0 0 0 1.5px #1d1d1f; }
-  .sep { width: 1px; height: 18px; background: rgba(0,0,0,.12); margin: 0 6px; flex: none; }
+  .sw.on { box-shadow: inset 0 0 0 1.5px #f5f5f7; }
+  .sep { width: 1px; height: 18px; background: rgba(255,255,255,.16); margin: 0 6px; flex: none; }
   @media (max-width: 720px) { .sw:nth-of-type(n + 5) { display: none; } }
 </style>
