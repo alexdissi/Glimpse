@@ -17,8 +17,6 @@ Glimpse is a macOS menu-bar app that gives every screenshot a real name, reads t
 
 [**Download Glimpse.dmg**](https://github.com/alexdissi/Glimpse/releases/latest/download/Glimpse.dmg)
 
-<img src="docs/onboarding.png" width="720" alt="Glimpse welcome screen">
-
 </div>
 
 ## Why
@@ -27,7 +25,7 @@ Glimpse is a macOS menu-bar app that gives every screenshot a real name, reads t
 
 ## Features
 
-| | |
+| Feature | What it does |
 |---|---|
 | **Real names** | Names come from the text on screen, the app and the window. Apple Intelligence sharpens them when it's on. Pick a style: clean, dated, by app or your own template. |
 | **Search inside screenshots** | Every word is read with Apple Vision and indexed. Type `invoice` and get the screenshot that had it. |
@@ -38,11 +36,6 @@ Glimpse is a macOS menu-bar app that gives every screenshot a real name, reads t
 | **Scrolling capture** | Capture a whole page and Glimpse stitches it together. |
 | **Tidy Desktop** | Screenshots older than a day move into a dated folder in your library. |
 | **Six app icons** | Classic, Daylight, Electric, Ink, Aurora and Paper. |
-
-<p align="center">
-  <img src="docs/naming.png" width="420" alt="Choosing a naming style">
-  <img src="docs/icons.png" width="420" alt="Choosing an app icon">
-</p>
 
 ## Shortcuts
 
